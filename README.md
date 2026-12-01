@@ -1,27 +1,35 @@
 # Excel-to-HTML-Table-with-Search-Box-and-Lazy-Loading
-Excel to HTML Table with Search Box and Lazy Loading
-This project converts an Excel file into an HTML table with a search box and lazy loading functionality. The user can search for specific data in the table and the table will lazily load more data as the user scrolls down the page.
 
-Getting Started
-To get started with this project, simply download or clone the repository and open the index.html file in a web browser.
+A static page that loads an Excel file in the browser and shows it as a searchable HTML table with incremental loading.
 
-Usage
-Once the page has loaded, the user will see an HTML table with the data from the Excel file. The user can search for specific data in the table by typing in the search box at the top of the page. The table will filter the results as the user types.
+## Overview
 
-As the user scrolls down the page, the table will lazily load more data. This means that the table will only load more data as the user needs it, which helps to improve performance.
+The page downloads an Excel workbook, converts the first sheet to rows with SheetJS and renders it as an HTML table. Rows are added in batches as loading proceeds, with a progress bar, and a search box filters the visible rows.
 
-Built With
-This project was built using the following technologies:
+## Features
 
-HTML
-CSS
-JavaScript
-SheetJS - A JavaScript library for parsing and manipulating Excel files.
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
+- Reads the first worksheet of an `.xlsx` file in the browser using SheetJS.
+- Renders the table in batches (50 rows first, then more on a timer) with a progress bar.
+- Search box that filters table rows as you type.
+- Two variants: `index.html` (light) and `index-dark-fast.html` (dark theme, Halfmoon styling).
 
-Acknowledgments
-This project was inspired by this tutorial on converting Excel data to an HTML table using jQuery.
-The lazy loading functionality was inspired by this tutorial on lazy loading images.
-![image](https://user-images.githubusercontent.com/83727951/220657578-949746c7-b914-4f8f-97a3-4d7146afe702.png)
-![image](https://user-images.githubusercontent.com/83727951/220657641-251ee77f-87eb-46e9-87a0-02b19176bb4d.png)
+## Tech stack
+
+- HTML, CSS, vanilla JavaScript
+- [SheetJS (xlsx)](https://sheetjs.com/) loaded from a CDN
+
+## Getting started
+
+1. Put your Excel file next to the HTML file and name it `EXCEL.XLSX` (or change the `url` constant in the script).
+2. Serve the folder over HTTP, for example `python -m http.server`, and open `http://localhost:8000/index.html`. Opening the file directly with `file://` will not work because the workbook is fetched with XMLHttpRequest.
+
+## Project structure
+
+```
+index.html            Light version
+index-dark-fast.html  Dark version
+```
+
+## Notes
+
+This is an early project from 2023, kept here for reference. The page header contains a "Developed by" credit line that you may want to edit.
